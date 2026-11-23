@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/background" android:fillViewport="true" android:fitsSystemWindows="true"
+    android:clipToPadding="false">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingBottom="26dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:padding="22dp" android:orientation="vertical" android:background="@drawable/header_gradient">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:orientation="horizontal" android:gravity="center_vertical">
+                <ImageView android:layout_width="54dp" android:layout_height="54dp"
+                    android:src="@drawable/studypulse_logo" android:contentDescription="StudyPulse logo"/>
+                <LinearLayout android:orientation="vertical" android:layout_marginStart="12dp"
+                    android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="StudyPulse AI" android:textSize="23sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="OFFLINE  •  TFLITE MODEL" android:textColor="#C6D5FF" android:textSize="11sp" android:letterSpacing="0.06"/>
+                </LinearLayout>
+            </LinearLayout>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="See the bigger picture of student progress." android:textColor="#E6E9FF"
+                android:layout_marginTop="15dp" android:textSize="15sp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_margin="16dp" android:background="@drawable/card_bg"
+            android:elevation="1dp" android:padding="19dp" android:orientation="vertical">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Student information" android:textSize="20sp" android:textStyle="bold"
+                android:textColor="@color/text_primary"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Use the original dataset's 0–20 grading scale. Enter both previous term grades."
+                android:layout_marginTop="6dp" android:textSize="13sp" android:textColor="@color/text_secondary"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="First period grade (G1)" android:layout_marginTop="19dp"
+                android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"/>
+            <EditText android:id="@+id/grade1" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:hint="0 to 20" android:inputType="numberDecimal"
+                android:singleLine="true" android:textColor="@color/text_primary" android:textSize="16sp"
+                android:background="@drawable/input_bg" android:paddingStart="15dp" android:paddingEnd="15dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Second period grade (G2)" android:layout_marginTop="13dp"
+                android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"/>
+            <EditText android:id="@+id/grade2" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:hint="0 to 20" android:inputType="numberDecimal"
+                android:singleLine="true" android:textColor="@color/text_primary" android:textSize="16sp"
+                android:background="@drawable/input_bg" android:paddingStart="15dp" android:paddingEnd="15dp"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Weekly study time" android:layout_marginTop="13dp"
+                android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"/>
+            <Spinner android:id="@+id/studyTime" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:entries="@array/study_bands" android:background="@drawable/input_bg"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Previous class failures" android:layout_marginTop="13dp"
+                android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"/>
+            <Spinner android:id="@+id/failures" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:entries="@array/failure_counts" android:background="@drawable/input_bg"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="Number of school absences" android:layout_marginTop="13dp"
+                android:textStyle="bold" android:textSize="14sp" android:textColor="@color/text_primary"/>
+            <EditText android:id="@+id/absences" android:layout_width="match_parent" android:layout_height="52dp"
+                android:layout_marginTop="6dp" android:hint="0 to 93" android:inputType="number"
+                android:singleLine="true" android:textColor="@color/text_primary" android:textSize="16sp"
+                android:background="@drawable/input_bg" android:paddingStart="15dp" android:paddingEnd="15dp"/>
+            <Button android:id="@+id/predictButton" android:layout_width="match_parent" android:layout_height="56dp"
+                android:layout_marginTop="22dp" android:background="@drawable/button_primary"
+                android:text="PREDICT PERFORMANCE" android:textAllCaps="false"
+                android:textStyle="bold" android:textSize="15sp" android:textColor="#FFFFFF"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" android:orientation="horizontal">
+                <Button android:id="@+id/exampleButton" android:layout_width="0dp" android:layout_height="48dp"
+                    android:layout_weight="1" android:background="@drawable/button_secondary"
+                    android:text="Load example" android:textAllCaps="false" android:textColor="@color/deep_indigo"/>
+                <Button android:id="@+id/resetButton" android:layout_width="0dp" android:layout_height="48dp"
+                    android:layout_marginStart="8dp" android:layout_weight="1" android:background="@drawable/button_secondary"
+                    android:text="Reset" android:textAllCaps="false" android:textColor="@color/deep_indigo"/>
+            </LinearLayout>
+            <TextView android:id="@+id/errorText" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:textColor="@color/warning" android:textSize="13sp"
+                android:visibility="gone"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/resultCard" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginStart="16dp" android:layout_marginEnd="16dp"
+            android:background="@drawable/card_bg" android:padding="20dp" android:orientation="vertical"
+            android:visibility="gone">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:text="AI PREDICTION" android:textSize="12sp" android:letterSpacing="0.11"
+                android:textStyle="bold" android:textColor="@color/purple"/>
+            <TextView android:id="@+id/resultTitle" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="10dp" android:textSize="25sp" android:textColor="@color/text_primary"
+                android:textStyle="bold"/>
+            <TextView android:id="@+id/resultScore" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="6dp" android:textSize="15sp" android:textColor="@color/text_secondary"/>
+            <ProgressBar android:id="@+id/scoreBar" style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent" android:layout_height="9dp" android:layout_marginTop="15dp"
+                android:max="100" android:progressTint="@color/purple" android:progressBackgroundTint="@color/line"/>
+            <TextView android:id="@+id/resultInfo" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:textSize="14sp" android:textColor="@color/text_secondary"/>
+        </LinearLayout>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginStart="24dp" android:layout_marginEnd="24dp" android:layout_marginTop="9dp"
+            android:text="Educational demonstration only. Not an official evaluation or student placement decision. Model scores are not calibrated probabilities."
+            android:textColor="@color/text_secondary" android:textSize="12sp" android:gravity="center"/>
+    </LinearLayout>
+</ScrollView>

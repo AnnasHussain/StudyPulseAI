@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="navy">#101833</color>
+    <color name="deep_indigo">#292267</color>
+    <color name="purple">#6D4DE5</color>
+    <color name="mint">#1BD7BC</color>
+    <color name="background">#F5F7FC</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="text_primary">#152044</color>
+    <color name="text_secondary">#66728A</color>
+    <color name="line">#E3E8F2</color>
+    <color name="warning">#A65412</color>
+    <color name="success">#0F7D66</color>
+</resources>

@@ -1,0 +1,28 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.annas.studypulseai'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.annas.studypulseai'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    buildTypes {
+        release { minifyEnabled false; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro' }
+    }
+    androidResources { noCompress += ['tflite'] }
+    packaging { jniLibs { useLegacyPackaging = false } }
+}
+
+dependencies {
+    // Pinned standalone runtime: bundled in APK, works without Google Play services or network.
+    // Verify actual ELF / ZIP alignment using Android Studio APK Analyzer on a 16 KB test environment.
+    implementation 'com.google.ai.edge.litert:litert:2.3.2'
+}
